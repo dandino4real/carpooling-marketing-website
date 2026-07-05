@@ -1,0 +1,240 @@
+.page {
+  padding-top: clamp(8rem, 12vw, 12rem);
+  padding-bottom: clamp(6rem, 10vw, 10rem);
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  position: relative;
+  z-index: 2;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 800px;
+  background-image: 
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.7) 0%, var(--color-bg) 100%),
+    url('/road-bg.png');
+  background-size: 100% 100%, cover;
+  background-position: center, center;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.header {
+  text-align: center;
+  max-width: 800px;
+  margin-inline: auto;
+  margin-bottom: var(--space-12);
+  padding-inline: var(--space-4);
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #f5f5f5;
+  margin-bottom: var(--space-4);
+}
+
+.subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--color-text-subtle);
+  line-height: 1.6;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  padding-inline: var(--space-4);
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+.sidebar {
+  position: relative;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .stickySidebar {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 899px) {
+  .categoryList {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: var(--space-4);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .categoryList::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.categoryItem {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+.categoryBtn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--color-text-subtle);
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.categoryBtn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #f5f5f5;
+}
+
+.categoryBtnActive {
+  background-color: rgba(75, 208, 67, 0.1);
+  color: var(--color-neon);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.categorySection {
+  margin-bottom: var(--space-12);
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f5f5f5;
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: var(--space-4);
+}
+
+/* Accordion Styles */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.accordionItem {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+.accordionItem:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.accordionHeader {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4);
+  background: transparent;
+  border: none;
+  color: #f5f5f5;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.icon {
+  color: var(--color-neon);
+  font-size: 1.25rem;
+  transition: transform 0.3s ease;
+}
+
+.iconOpen {
+  transform: rotate(45deg);
+}
+
+.accordionContentWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-in-out;
+}
+
+.contentOpen {
+  grid-template-rows: 1fr;
+}
+
+.accordionContent {
+  overflow: hidden;
+}
+
+.accordionContentInner {
+  padding: 0 var(--space-4) var(--space-4);
+  color: var(--color-text-subtle);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease-in-out 0.1s, transform 0.3s ease-in-out 0.1s;
+}
+
+.contentOpen .accordionContentInner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contactBanner {
+  background: var(--color-surface);
+  border: 1px solid rgba(75, 208, 67, 0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  text-align: center;
+  margin-top: var(--space-12);
+}
+
+.contactBanner h3 {
+  font-size: 1.5rem;
+  color: #f5f5f5;
+  margin-bottom: var(--space-2);
+}
+
+.contactBanner p {
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-6);
+}

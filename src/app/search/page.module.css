@@ -1,0 +1,183 @@
+.page {
+  min-height: calc(100vh - 80px);
+  background-color: var(--color-bg);
+}
+
+.header {
+  background: rgba(20, 20, 20, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-block: var(--space-6);
+}
+
+.searchSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.routeHeader h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f5f5f5;
+  margin-bottom: var(--space-1);
+}
+
+.arrow {
+  color: var(--color-text-subtle);
+  margin-inline: var(--space-2);
+}
+
+.date {
+  color: var(--color-text-subtle);
+  font-size: 1.1rem;
+}
+
+.resultsHeader {
+  margin-bottom: var(--space-8);
+}
+
+.resultsHeader h2 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-2);
+}
+
+.ridesList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 800px;
+}
+
+.rideCard {
+  background: rgba(20, 20, 20, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.rideCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.rideTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-6);
+}
+
+.driverInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent), #d97706);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.driverName {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.rating {
+  font-size: 0.9rem;
+  color: var(--color-text-subtle);
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #10B981;
+}
+
+.rideMiddle {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.routeTimeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.timelineLine {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 7px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 0;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  position: relative;
+  z-index: 1;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 4px solid #f5f5f5;
+  margin-top: 4px;
+}
+
+.timeInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.time {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.location {
+  color: var(--color-text-subtle);
+  font-size: 0.95rem;
+}
+
+.rideBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.carInfo {
+  color: var(--color-text-subtle);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .rideBottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  
+  .rideBottom .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

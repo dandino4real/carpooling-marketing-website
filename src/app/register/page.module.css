@@ -1,0 +1,323 @@
+/* Register Page */
+.page {
+  flex: 1;
+  min-height: calc(100vh - 80px);
+  background-color: var(--color-bg);
+  color: #f5f5f5;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 0% 50%, rgba(75, 208, 67, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* H2 Split Diptych Layout */
+.kineticGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100%;
+}
+
+@media (min-width: 60rem) {
+  .kineticGrid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.leftPanel {
+  padding: clamp(6rem, 10vw, 8rem) clamp(2rem, 5vw, 6rem) clamp(4rem, 8vw, 8rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.leftPanel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/images/register-bg.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+@media (min-width: 60rem) {
+  .leftPanel {
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+.rightPanel {
+  padding: clamp(6rem, 10vw, 8rem) clamp(2rem, 5vw, 6rem) clamp(4rem, 8vw, 8rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+.branding {
+  max-width: 800px;
+  margin: auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-8);
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: #f5f5f5;
+}
+
+.heroEyebrow {
+  color: var(--color-neon);
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  margin-bottom: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.heroEyebrowDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-neon);
+  box-shadow: 0 0 10px var(--color-neon);
+}
+
+.heroTitleKinetic {
+  font-family: var(--font-display, inherit);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: var(--space-6);
+  color: #f5f5f5;
+}
+
+.textNeon {
+  color: var(--color-neon);
+}
+
+.heroSubtitleKinetic {
+  color: #aaaaaa;
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+/* Form Container */
+.formContainer {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+}
+
+/* C1 Outlined Chips for Toggles */
+.roleToggle {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.roleBtn {
+  flex: 1;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 44px;
+}
+
+.roleBtn:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #f5f5f5;
+}
+
+.activeRole {
+  border-color: var(--color-neon);
+  color: var(--color-neon);
+  background-color: rgba(75, 208, 67, 0.05);
+  box-shadow: inset 0 0 10px rgba(75, 208, 67, 0.05);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.inputRow {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.inputRow .inputGroup {
+  flex: 1;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.inputGroup label {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.1em;
+}
+
+/* T2 Hairline Form Inputs */
+.kineticInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f5f5f5;
+  font-size: 1.1rem;
+  padding: 0.75rem 0;
+  transition: all 0.3s ease;
+  border-radius: 0;
+}
+
+.kineticInput:focus {
+  outline: none;
+  border-bottom-color: var(--color-neon);
+  box-shadow: 0 1px 10px rgba(75, 208, 67, 0.1);
+}
+
+.kineticInput::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* Driver Verification Notice */
+.driverNotice {
+  background-color: rgba(75, 208, 67, 0.05);
+  border: 1px solid rgba(75, 208, 67, 0.2);
+  padding: var(--space-4);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.driverNoticeTitle {
+  font-family: monospace;
+  color: var(--color-neon);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+/* C2 Oversized Solid Button */
+.submitBtnKinetic {
+  width: 100%;
+  padding: 1.25rem;
+  background-color: var(--color-neon);
+  color: #000000;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+  margin-top: var(--space-2);
+}
+
+.submitBtnKinetic:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.submitBtnKinetic:disabled {
+  background-color: #333333;
+  color: #666666;
+  cursor: not-allowed;
+}
+
+/* Secondary Actions / Download Prompt */
+.downloadPrompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.downloadPromptText {
+  flex: 1;
+}
+
+.downloadPromptEyebrow {
+  display: block;
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.25rem;
+}
+
+.downloadPromptText strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #f5f5f5;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.downloadPromptText p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.4;
+}
+
+.qrCodeWrapper {
+  background-color: #000000;
+  padding: 0.5rem;
+  border: 1px solid rgba(75, 208, 67, 0.3);
+  display: flex;
+}

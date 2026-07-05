@@ -1,0 +1,434 @@
+/* ─── Careers Page — Hallmark Design System ─────────────────────────────── */
+
+.page {
+  background-color: var(--color-bg);
+  color: #f5f5f5;
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Ambient glows */
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -10%;
+  width: 70%;
+  height: 60%;
+  background: radial-gradient(ellipse 60% 50% at 70% 10%, rgba(75, 208, 67, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Hero ────────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(8rem, 15vw, 12rem) var(--space-4) clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/images/careers-hero-bg.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15;
+  z-index: -1;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
+  pointer-events: none;
+}
+
+.heroMeta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.heroLabel {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--color-neon);
+  letter-spacing: 0.2em;
+}
+
+.heroSep {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.heroDatum {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.1em;
+}
+
+.heroTitle {
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: #f5f5f5;
+  margin-bottom: var(--space-6);
+  position: relative;
+}
+
+.heroTitle span {
+  color: var(--color-neon);
+}
+
+.heroSub {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+/* ─── Statement Section ───────────────────────────────────────────────────── */
+.statementSection {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 8rem) var(--space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 64rem) {
+  .statementSection {
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-12);
+  }
+}
+
+.statementEyebrow {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.2em;
+  position: sticky;
+  top: 120px;
+}
+
+.statementBody {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: -0.01em;
+}
+
+.statementBody span {
+  color: var(--color-neon);
+}
+
+/* ─── Core Values (Bento Grid) ────────────────────────────────────────────── */
+.valuesSection {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 8rem) var(--space-4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.valuesHeader {
+  margin-bottom: var(--space-8);
+}
+
+.valuesTitle {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: #f5f5f5;
+  letter-spacing: -0.03em;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .valuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .valuesGrid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(200px, auto);
+  }
+
+  .bentoCard0 {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  
+  .bentoCard1 {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  
+  .bentoCard2 {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+  
+  .bentoCard3 {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  
+  .bentoCard4 {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  
+  .bentoCard5 {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+.valueCard {
+  background: rgba(255, 255, 255, 0.02);
+  background-image: linear-gradient(rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.9)), url('/images/bento-card-bg.png');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-top-color 0.25s ease, background 0.25s ease;
+}
+
+.valueCard:hover {
+  border-top-color: var(--color-neon);
+  background: rgba(75, 208, 67, 0.03);
+}
+
+.valueNum {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--color-neon);
+  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
+}
+
+.valueTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #f5f5f5;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.valueDesc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ─── Open Positions ──────────────────────────────────────────────────────── */
+.positionsSection {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 8rem) var(--space-4);
+}
+
+.positionsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: var(--space-8);
+}
+
+@media (min-width: 48rem) {
+  .positionsHeader {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+.positionsTitle {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: #f5f5f5;
+  letter-spacing: -0.03em;
+}
+
+.positionsCount {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em;
+}
+
+.jobsList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.jobRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+@media (min-width: 48rem) {
+  .jobRow {
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
+.jobRow:hover {
+  background: rgba(75, 208, 67, 0.02);
+  padding-left: 1rem;
+  border-bottom-color: rgba(75, 208, 67, 0.3);
+}
+
+.jobTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f5f5f5;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.jobRow:hover .jobTitle {
+  color: var(--color-neon);
+}
+
+.jobDept,
+.jobLocation {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.05em;
+}
+
+.jobArrow {
+  display: none;
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+@media (min-width: 48rem) {
+  .jobArrow {
+    display: block;
+    text-align: right;
+  }
+}
+
+.jobRow:hover .jobArrow {
+  color: var(--color-neon);
+  transform: translateX(4px);
+}
+
+/* Empty State */
+.emptyState {
+  padding: 4rem 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.emptyStateTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f5f5f5;
+  letter-spacing: 0.05em;
+}
+
+.emptyStateDesc {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+/* ─── Footer Colophon ─────────────────────────────────────────────────────── */
+.footerDense {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: var(--space-8) var(--space-4);
+  background-color: #000000;
+  color: #888888;
+  font-family: monospace;
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 10;
+}
+
+.footerContainer {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+@media (min-width: 60rem) {
+  .footerContainer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+.footerWordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: #f5f5f5;
+  letter-spacing: -0.05em;
+}
+
+.footerWordmarkIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.footerColophon {
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.footerColophon a {
+  color: var(--color-neon);
+  text-decoration: none;
+}
+
+.footerColophon a:hover {
+  text-decoration: underline;
+}
